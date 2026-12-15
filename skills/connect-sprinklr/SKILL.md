@@ -16,7 +16,7 @@ Remote server: `https://mcp.sprinklr.com/mcp` (Streamable HTTP + OAuth authoriza
 ## Codex
 
 ```bash
-codex plugin marketplace add sprinklr-inc/mcp-server-guide
+codex plugin marketplace add sprinklrdev/mcp-server-guide
 ```
 
 Or load a zip of this repo. Then complete OAuth the same way.
@@ -24,7 +24,7 @@ Or load a zip of this repo. Then complete OAuth the same way.
 ## Claude Code
 
 ```bash
-claude plugin marketplace add sprinklr-inc/mcp-server-guide
+claude plugin marketplace add sprinklrdev/mcp-server-guide
 claude plugin install sprinklr@sprinklr
 ```
 

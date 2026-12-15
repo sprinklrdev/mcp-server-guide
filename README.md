@@ -21,7 +21,7 @@ Root `plugin.json` (`extensions.com.openai`) plus `mcp.json` is the portable Age
 **Codex**
 
 ```bash
-codex plugin marketplace add sprinklr-inc/mcp-server-guide
+codex plugin marketplace add sprinklrdev/mcp-server-guide
 ```
 
 Or load a zip of this repo (plugin files at the zip root, including `plugin.json` and `mcp.json`).
@@ -31,14 +31,14 @@ Or load a zip of this repo (plugin files at the zip root, including `plugin.json
 Add this GitHub repo as a marketplace, then install the plugin:
 
 ```bash
-claude plugin marketplace add sprinklr-inc/mcp-server-guide
+claude plugin marketplace add sprinklrdev/mcp-server-guide
 claude plugin install sprinklr@sprinklr
 ```
 
 In a session:
 
 ```
-/plugin marketplace add sprinklr-inc/mcp-server-guide
+/plugin marketplace add sprinklrdev/mcp-server-guide
 /plugin install sprinklr@sprinklr
 ```
 
