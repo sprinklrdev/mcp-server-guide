@@ -1,10 +1,7 @@
 ---
 name: domain-social
-description: Choose Social account, post, trend, and message sources; interpret time, audience breakdowns, comments, and performance changes.
-when_to_use: Social analytics or inbound/outbound message questions on the Social scope, including comment themes and post-to-comment workflows.
-skill_version: "1.0.0"
+description: Choose Social account, post, trend, and message sources; interpret time, audience breakdowns, comments, and performance changes. Use for Social-scope analytics or inbound/outbound message questions, including comment themes and post-to-comment workflows.
 ---
-
 # Social domain reporting
 
 Use **this scope's** tools only (`social_*`). Engines: `PLATFORM`, `INBOUND_MESSAGE`, `OUTBOUND_MESSAGE`.

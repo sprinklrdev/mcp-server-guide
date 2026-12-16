@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sprinklr": {
+      "type": "http",
+      "url": "https://mcp.sprinklr.com/mcp"
+    }
+  }
+}

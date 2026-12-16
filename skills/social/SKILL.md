@@ -2,7 +2,6 @@
 name: social
 description: "Sprinklr Social MCP scope: PLATFORM, INBOUND_MESSAGE, OUTBOUND_MESSAGE reporting. Use when answering organic social, comment, or inbound/outbound questions on the social scope."
 ---
-
 Read-only Sprinklr **Social** reporting. Engines: `PLATFORM` (account and post analytics), `INBOUND_MESSAGE` (received comments / replies / DMs), `OUTBOUND_MESSAGE` (outgoing lifecycle).
 
 Not in scope here: paid ad hierarchy (`/paid`, `/ads`), cross Social+Ads (`/social_ads`), marketing campaign planning or tasks (`/marketing`), advocacy, CFM, or listening.

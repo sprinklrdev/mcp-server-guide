@@ -1,9 +1,6 @@
 ---
 name: ads-query
 description: "Build a complete fetch_widget_data widget_request that answers a paid-ads quantitative question — right fields, aggregations, breakdowns, filters and sorting — and check coverage before using the rows. Use when: Before calling ads_search_fields, ads_lookup_values, or ads_fetch_widget_data to answer a quantitative ads reporting question."
-metadata:
-  skill_version: 1.0.0
-  when_to_use: Before calling ads_search_fields, ads_lookup_values, or ads_fetch_widget_data to answer a quantitative ads reporting question.
 ---
 # Writing a widget request
 

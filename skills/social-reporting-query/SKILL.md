@@ -1,9 +1,6 @@
 ---
 name: social-reporting-query
 description: "Build a complete social_fetch_widget_data widget_request — engines, fields, aggregations, breakdowns, filters, and dates — then check coverage before using the rows. Use when: Before social_search_fields, social_lookup_values, or social_fetch_widget_data on a quantitative social reporting question."
-metadata:
-  skill_version: 1.1.0
-  when_to_use: Before social_search_fields, social_lookup_values, or social_fetch_widget_data on a quantitative social reporting question.
 ---
 # Writing a social widget request
 

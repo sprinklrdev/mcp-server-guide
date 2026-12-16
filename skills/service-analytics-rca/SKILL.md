@@ -1,9 +1,6 @@
 ---
 name: service-analytics-rca
 description: "Root-cause a Service Analytics KPI movement (why did AHT, CSAT, wait time or abandon rate change) — validate the movement first, scan driver dimensions with service-analytics_fetch_widget_data, quantify each segment's contribution, and report only drivers the returned rows support. Use when: When the user asks why a Service Analytics KPI changed, what drove it, or for a root cause, after loading service-analytics-query and the matching pattern skill."
-metadata:
-  skill_version: 1.0.0
-  when_to_use: When the user asks why a Service Analytics KPI changed, what drove it, or for a root cause, after loading service-analytics-query and the matching pattern skill.
 ---
 # Service Analytics root cause
 

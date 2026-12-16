@@ -1,9 +1,6 @@
 ---
 name: ads-reporting-query
 description: "Build a complete ads_fetch_widget_data widget_request — PAID vs P/O/E, fields, aggregations, breakdowns, filters, and dates — then check coverage before using the rows. Use when: Before ads_search_fields, ads_lookup_values, or ads_fetch_widget_data on a quantitative paid-ads reporting question."
-metadata:
-  skill_version: 1.1.0
-  when_to_use: Before ads_search_fields, ads_lookup_values, or ads_fetch_widget_data on a quantitative paid-ads reporting question.
 ---
 # Writing an ads widget request
 

@@ -1,10 +1,6 @@
 ---
 name: dashboard-reporting
-description: "Read-only saved-dashboard workflows for this MCP scope: find dashboards, read carried widget query shapes, fetch tabular widget data, and interpret empty or partial results. Use when the user names a dashboard, asks what a dashboard contains, or wants numbers from its widgets. Use when: Before search_dashboards, read_dashboard, search_widgets, or fetch_widget_data for a named or saved dashboard."
-metadata:
-  skill_version: 1.0.0
-  when_to_use: Before search_dashboards, read_dashboard, search_widgets, or fetch_widget_data for a named or saved dashboard.
-  scopes: social, ads
+description: "Read-only saved-dashboard workflows for this MCP scope (social or ads): find dashboards, read carried widget query shapes, fetch tabular widget data, and interpret empty or partial results. Use when the user names a dashboard, asks what a dashboard contains, or wants numbers from its widgets."
 ---
 # Dashboard reporting (read-only)
 

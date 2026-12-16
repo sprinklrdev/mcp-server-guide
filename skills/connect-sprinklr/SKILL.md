@@ -2,10 +2,9 @@
 name: connect-sprinklr
 description: "Connect ChatGPT, Codex, or Claude to Sprinklr MCP (OAuth, environment, product scope). Use when the user cannot see Sprinklr tools, auth fails, or they ask how to install the Sprinklr plugin."
 ---
-
 # Connect Sprinklr MCP
 
-Remote server: `https://mcp.sprinklr.com/mcp` (Streamable HTTP + OAuth authorization code + PKCE S256). Protected resource: `https://mcp.sprinklr.com/mcp`. Docs: `https://developer.sprinklr.com/guides/sprinklr-mcp`. Support: `tickets@sprinklr.com`. Sprinklr does not support DCR or CIMD; ChatGPT must use a pre-registered confidential client (`client_secret_post`). Enter the client secret in the ChatGPT dashboard, never in this plugin.
+Remote server: `https://mcp.sprinklr.com/mcp` (Streamable HTTP + OAuth authorization code + PKCE S256). Protected resource: `https://mcp.sprinklr.com/mcp`. Docs: `https://developer.sprinklr.com/guides/sprinklr-mcp`. Support: `tickets@sprinklr.com`. Sprinklr does not support DCR or CIMD. ChatGPT installs use a separate OpenAI package with dashboard-managed OAuth client credentials — not stored in this plugin.
 
 ## ChatGPT
 

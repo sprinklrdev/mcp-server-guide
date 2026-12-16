@@ -1,9 +1,6 @@
 ---
 name: service-analytics-voice-patterns
 description: "Report and field keys for voice questions — agent AHT, talk, hold and ACW time, connected and offered calls, transfers, queue wait time, abandons, service level, occupancy, login and status — plus voice-vs-chat comparisons and known wrong choices to avoid. Use when: Before service-analytics_fetch_widget_data for a question about voice agents, voice queues or telephony KPIs. Not for case CSAT score or contact-driver questions."
-metadata:
-  skill_version: 1.0.0
-  when_to_use: Before service-analytics_fetch_widget_data for a question about voice agents, voice queues or telephony KPIs. Not for case CSAT score or contact-driver questions.
 ---
 # Voice query patterns
 

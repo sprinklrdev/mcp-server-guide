@@ -2,7 +2,6 @@
 name: voice
 description: "Sprinklr Voice MCP scope: outbound campaigns, segments, and voice reporting. Use when answering voice campaign or dialer questions."
 ---
-
 Read-only Voice campaign configuration, segment monitoring and historical reporting.
 Keep the caller's tenant, workspace and accessibility filters.
 

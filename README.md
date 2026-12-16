@@ -1,20 +1,24 @@
-# <img src="Sprinklr Icon.png" alt="" width="32" height="32"> Sprinklr MCP Server Guide
+# <img src="assets/icon.png" alt="" width="32" height="32"> Sprinklr MCP Server Guide
 
-Connect Claude to Sprinklr over the remote MCP server at `https://mcp.sprinklr.com/mcp`. Sign-in uses Sprinklr OAuth (browser). After login you pick environment and product scope (Social, Ads, Listening, Voice, Service Analytics, Context). Tools are scoped to that choice.
+Connect Claude, ChatGPT, or Codex to Sprinklr over the remote MCP server at `https://mcp.sprinklr.com/mcp`. Sign-in uses Sprinklr OAuth (browser). After login you pick environment and product scope (Social, Ads, Listening, Voice, Service Analytics, Context). Tools are scoped to that choice.
 
-This repo is one **portable Agent Plugin** ([OpenAI plugin package](https://developers.openai.com/plugins/build/plugins)): `plugin.json`, `mcp.json`, and `skills/`. ChatGPT, Codex, and Claude Code all consume it. You do **not** need a second repo. Cursor / VS Code can still add `https://mcp.sprinklr.com/mcp` manually.
+This public repo follows the same layout as [Figma’s mcp-server-guide](https://github.com/figma/mcp-server-guide): **one tree at the repo root** with thin per-host manifests (`.claude-plugin/`, `.mcp.json`, `mcp.json`, root `plugin.json`) and shared `skills/`. OpenAI-specific listing metadata and OAuth client placeholders live under **`packaging/openai/`** and ship only in Codex/ChatGPT release zips.
 
 ## ChatGPT / Codex (OpenAI)
 
-One GitHub repo is enough for ChatGPT, Codex, and Claude. Do not add a second repo or a parallel plugin folder.
+Do not commit real OAuth client ids or secrets. ChatGPT uses a **pre-registered** confidential client (`client_secret_post`). Build a zip from `packaging/openai/`:
 
-Root `plugin.json` (`extensions.com.openai`) plus `mcp.json` is the portable Agent Plugin. `.codex-plugin/plugin.json` is the Codex compatibility overlay (same skills and `mcp.json`; no `.app.json` until ChatGPT issues a real `asdk_app_…` id). `.claude-plugin/` is Claude only.
+```bash
+OPENAI_OAUTH_CLIENT_ID='your-chatgpt-client-id' python3 packaging/build_codex_zip.py
+```
 
-`mcp.json` is Streamable HTTP + OAuth **authorization code + PKCE (S256)**. Resource identifier is `https://mcp.sprinklr.com/mcp` (matches gateway protected-resource metadata). Sprinklr does **not** support DCR or CIMD. ChatGPT uses a **pre-registered** confidential client (`client.mode: provided`, `client_secret_post`). Do **not** put `clientId` or the client secret in the zip; enter them in the ChatGPT dashboard.
+Without `OPENAI_OAUTH_CLIENT_ID`, the zip keeps the `__OPENAI_OAUTH_CLIENT_ID__` placeholder (fine for local Codex; ChatGPT upload needs the stamped id). Enter the client secret only in the ChatGPT dashboard.
+
+Root **`mcp.json`** in git is HTTP-only (directory-safe). The zip uses **`packaging/openai/mcp.json`** (streamable-http + OpenAI OAuth block).
 
 **ChatGPT**
 
-1. Plugins → **+** → **Add custom MCP server** (or install this folder / zip as a custom plugin).
+1. Plugins → **+** → **Add custom MCP server**, or install the release zip.
 2. Server URL: `https://mcp.sprinklr.com/mcp`.
 3. Complete OAuth, then pick environment and scope on the Sprinklr picker.
 
@@ -24,58 +28,41 @@ Root `plugin.json` (`extensions.com.openai`) plus `mcp.json` is the portable Age
 codex plugin marketplace add sprinklrdev/mcp-server-guide
 ```
 
-Or load a zip of this repo (plugin files at the zip root, including `plugin.json` and `mcp.json`).
+For full OpenAI interface metadata, use a release zip from `packaging/build_codex_zip.py`, not a raw clone of this repo alone.
 
 ## Claude Code
-
-Add this GitHub repo as a marketplace, then install the plugin:
 
 ```bash
 claude plugin marketplace add sprinklrdev/mcp-server-guide
 claude plugin install sprinklr@sprinklr
 ```
 
-In a session:
+Claude loads **`.mcp.json`**. On first tool use, complete OAuth in the browser, then pick env + scope.
 
-```
-/plugin marketplace add sprinklrdev/mcp-server-guide
-/plugin install sprinklr@sprinklr
-```
-
-Claude loads `.mcp.json` (`https://mcp.sprinklr.com/mcp`). On first tool use, complete OAuth in the browser, then pick env + scope.
-
-### Manual MCP only (no plugin)
+### Manual MCP only
 
 ```bash
 claude mcp add --transport http sprinklr https://mcp.sprinklr.com/mcp
 ```
 
-Useful commands:
+## Claude.ai plugin directory (UI submission)
 
-```bash
-claude mcp list
-claude mcp get sprinklr
-claude mcp remove sprinklr
-```
+In the **directory UI**, connect the GitHub repo and set the plugin **subfolder** to **`claude-directory`** (do not use repo root `/` — that path includes `packaging/` and OpenAI files the validator rejects).
 
-## Claude Desktop / Claude.ai
+| Directory UI field | Value |
+| --- | --- |
+| GitHub repo | `sprinklrdev/mcp-server-guide` |
+| Plugin root / subfolder | **`claude-directory`** |
+
+You do not upload a zip; the UI reads `main` from that subfolder. Before pushing skill changes, maintainers run `python3 packaging/sync_claude_directory.py` and commit `claude-directory/` so **Re-validate** in the UI sees updates.
+
+**Claude Code** (`claude plugin marketplace add`) still installs from the **repo root**, not this subfolder.
+
+## Claude Desktop / claude.ai connector
 
 1. Add a custom connector with URL `https://mcp.sprinklr.com/mcp` (Streamable HTTP).
-2. Allow the OAuth redirect when prompted (`https://claude.ai/api/mcp/auth_callback` is already allowlisted on the gateway).
+2. Allow the OAuth redirect when prompted (`https://claude.ai/api/mcp/auth_callback` is allowlisted on the gateway).
 3. Finish env + scope on the Sprinklr picker, then confirm tools appear.
-
-Equivalent config:
-
-```json
-{
-  "mcpServers": {
-    "sprinklr": {
-      "type": "http",
-      "url": "https://mcp.sprinklr.com/mcp"
-    }
-  }
-}
-```
 
 ## What you get
 
@@ -92,9 +79,7 @@ Gateway names are `{scope}_{tool}` (for example `social_fetch_widget_data`). Use
 
 ## Skills in this plugin
 
-Skills follow the [Agent Skills](https://agentskills.io/specification) layout: `skills/<name>/SKILL.md` with YAML `name` + `description`, and `name` equal to the folder. Optional `references/` holds scope `settings.json` / `prompts.json`. Bodies are the platform packs from `mcp-config/` (also kept verbatim in this repo).
-
-`reporting-query` exists in both Social and Ads, so those skills are `social-reporting-query` and `ads-reporting-query` (folder and `name` must be unique).
+Skills follow the [Agent Skills](https://agentskills.io/specification) layout: `skills/<name>/SKILL.md` with YAML `name` + `description`. Optional `references/` holds scope `settings.json` / `prompts.json`. Authoring copies live in `packaging/mcp-config/`.
 
 | Skill | Role |
 | --- | --- |
@@ -132,17 +117,23 @@ Add an HTTP MCP server with URL `https://mcp.sprinklr.com/mcp` and id `sprinklr`
 ## Repo layout
 
 ```
-plugin.json                       # portable Agent Plugin + extensions.com.openai
-mcp.json                          # streamable-http + OAuth (OpenAI)
-.codex-plugin/plugin.json         # Codex compatibility overlay
-.mcp.json                         # Claude / Codex MCP connector + oauth_resource
-.claude-plugin/                   # Claude Code marketplace + plugin.json
-assets/                           # OpenAI logo / composerIcon
-Sprinklr Icon.png                 # README / Claude listing
-skills/<name>/SKILL.md            # Agent Skills
-mcp-config/                       # verbatim platform packs
+plugin.json                # thin portable identity (Figma-style)
+mcp.json                   # HTTP MCP URL (hosts that read root mcp.json)
+.mcp.json                  # Claude MCP + optional _meta icon
+.claude-plugin/            # Claude Code + directory manifest
+.codex-plugin/             # Codex overlay (full UI in release zip)
+.github/plugin/            # GitHub plugin manifest stub
+packaging/openai/          # ChatGPT/Codex-only plugin.json + mcp.json
+packaging/mcp-config/      # skill authoring source (not loaded by clients)
+packaging/build_codex_zip.py
+packaging/sync_claude_directory.py
+claude-directory/              # directory listing only (generated)
+skills/<name>/SKILL.md
+assets/
+LICENSE
+server.json
 ```
 
 ## License
 
-Internal Sprinklr connector docs. Do not publish customer data from MCP tool results.
+See [LICENSE](LICENSE). Do not publish customer data from MCP tool results.

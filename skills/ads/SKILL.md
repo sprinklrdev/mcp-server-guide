@@ -2,7 +2,6 @@
 name: ads
 description: "Sprinklr Ads MCP scope: PAID and PAID_OWNED_EARNED reporting. Use when answering paid-ads quantitative questions on the ads scope."
 ---
-
 Read-only Sprinklr **Ads** reporting. Engines: `PAID` (ad delivery hierarchy) and `PAID_OWNED_EARNED` (combined paid / owned / earned and boosted-post views).
 
 Not in scope here: social-only analytics without paid (`/social`), paid-only without P/O/E (`/paid`), marketing planning (`/marketing`), advocacy, CFM, or listening.

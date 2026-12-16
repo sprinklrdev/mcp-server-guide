@@ -20,7 +20,7 @@ jobs:
             exit 1
           fi
       - name: Build zip
-        run: ./scripts/build-codex-zip.sh "${GITHUB_REF_NAME#v}"
+        run: python3 packaging/build_codex_zip.py "${GITHUB_REF_NAME#v}"
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/sprinklr-codex-plugin-*.zip

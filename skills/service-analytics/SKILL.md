@@ -2,7 +2,6 @@
 name: service-analytics
 description: "Sprinklr Service Analytics MCP scope: case and voice telephony KPIs. Use when answering contact-center analytics questions."
 ---
-
 Read-only Sprinklr **Service Analytics** reporting for customer service and contact-centre data. Engine: `SERVICE_ANALYTICS` only — cases and conversation analytics, voice and digital agents, voice queues, agent status, and surveys.
 
 Not in scope here: Social, Ads, Marketing or Advocacy reporting (`/social`, `/ads`, `/reporting`); saved dashboards and dashboard, tab or widget summaries; creating or changing widgets or dashboards.

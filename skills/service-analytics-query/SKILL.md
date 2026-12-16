@@ -1,9 +1,6 @@
 ---
 name: service-analytics-query
 description: "Answer a Service Analytics question — numbers (what, how many, trend, top or bottom, compare) with service-analytics_fetch_widget_data, picking report and field keys, filters, aggregation, time and timezone; definitions and how-to with service-analytics_search_knowledge_base, answering only from the knowledge base. Use when: Before the first service-analytics_search_fields, service-analytics_lookup_values, service-analytics_fetch_widget_data or service-analytics_search_knowledge_base call for a Service Analytics question."
-metadata:
-  skill_version: 1.0.0
-  when_to_use: Before the first service-analytics_search_fields, service-analytics_lookup_values, service-analytics_fetch_widget_data or service-analytics_search_knowledge_base call for a Service Analytics question.
 ---
 # Answering a Service Analytics question
 

@@ -1,9 +1,6 @@
 ---
 name: voice-campaign-reporting
 description: "Query verified outbound Voice reports for connectivity, campaign rankings, call metrics and lead inventory with correct engines, fields, dates and aggregation. Use when: When a Voice campaign or segment question needs historical reporting or cross-campaign performance metrics."
-metadata:
-  skill_version: 1.4.0
-  when_to_use: When a Voice campaign or segment question needs historical reporting or cross-campaign performance metrics.
 ---
 # Voice campaign reporting
 

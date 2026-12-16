@@ -1,9 +1,6 @@
 ---
 name: service-analytics-case-patterns
 description: "Report and field keys for case and conversation-analytics questions — CSAT score, case handle time, case count, contact drivers, topics, channel, AI evaluation score — plus known wrong choices to avoid and a bounded drilldown after a case KPI answer. Use when: Before service-analytics_fetch_widget_data for a question about cases, case CSAT score, case handle time, contact drivers, topics or channels. Not for voice telephony KPIs."
-metadata:
-  skill_version: 1.0.0
-  when_to_use: Before service-analytics_fetch_widget_data for a question about cases, case CSAT score, case handle time, contact drivers, topics or channels. Not for voice telephony KPIs.
 ---
 # Case query patterns
 

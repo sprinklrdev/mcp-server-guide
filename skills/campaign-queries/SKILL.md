@@ -1,9 +1,6 @@
 ---
 name: campaign-queries
 description: "Read outbound Voice campaign counts, segment processing and execution status, redial strategy and UI monitoring metrics. Use when: Before using voice campaign configuration or segment monitoring tools."
-metadata:
-  skill_version: 1.2.0
-  when_to_use: Before using voice campaign configuration or segment monitoring tools.
 ---
 # Voice campaign queries
 

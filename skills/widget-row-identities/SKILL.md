@@ -1,10 +1,6 @@
 ---
 name: widget-row-identities
-description: "How to copy ids from grouped fetch rows into filters, and when to enrich names. Use when: When grouping, filtering, or naming accounts or posts from fetch_widget_data."
-metadata:
-  skill_version: 1.0.0
-  when_to_use: When grouping, filtering, or naming accounts or posts from fetch_widget_data.
-  scopes: social, ads
+description: "How to copy ids from grouped fetch rows into filters, and when to enrich names (social or ads scopes). Use when grouping, filtering, or naming accounts or posts from fetch_widget_data."
 ---
 # Widget row identities
 
