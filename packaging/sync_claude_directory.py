@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "claude-directory"
-README_SRC = Path(__file__).resolve().parent / "claude-directory-README.md"
+README_SRC = Path(__file__).resolve().parent / "claude-directory" / "README.md"
 CLAUDE_CONNECT = Path(__file__).resolve().parent / "claude-directory" / "connect-sprinklr-SKILL.md"
 FORBIDDEN_RE = re.compile(
     r"skill_version|when_to_use|__OPENAI_OAUTH_CLIENT_ID__|client_secret|^_meta|client credentials",
@@ -26,13 +26,30 @@ def read_version(argv_version: str | None) -> str:
 
 
 def directory_plugin_json(version: str) -> dict:
-    """Minimal manifest for claude.ai directory UI (GitHub subfolder claude-directory/)."""
+    """Listing manifest for claude.ai directory (GitHub subfolder claude-directory/)."""
     return {
         "name": "sprinklr",
+        "displayName": "Sprinklr",
         "description": "Sprinklr MCP connector and Agent Skills for Claude. OAuth remote server at mcp.sprinklr.com.",
         "version": version,
+        "author": {"name": "Sprinklr", "url": "https://www.sprinklr.com"},
+        "homepage": "https://www.sprinklr.com",
+        "repository": "https://github.com/sprinklrdev/mcp-server-guide",
+        "documentationUrl": "https://developer.sprinklr.com/guides/sprinklr-mcp",
+        "supportUrl": "https://developer.sprinklr.com/guides/sprinklr-mcp",
         "privacyPolicyUrl": "https://sprinklr.com/privacy",
-        "author": {"name": "Sprinklr"},
+        "termsOfServiceUrl": "https://www.sprinklr.com/terms",
+        "keywords": [
+            "sprinklr",
+            "mcp",
+            "customer experience",
+            "social listening",
+            "social analytics",
+            "customer care",
+            "reporting",
+            "dashboards",
+            "voice of customer",
+        ],
     }
 
 
